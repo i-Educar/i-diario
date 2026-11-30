@@ -1,0 +1,12 @@
+#!/bin/bash
+# No boot da máquina o Docker ignora depends_on. Sem esta espera o Sidekiq
+# sai com Redis::CannotConnectError e fica reiniciando até o Redis existir.
+echo "Aguardando redis:6379 e postgres:5432..."
+while ! (echo >/dev/tcp/redis/6379) >/dev/null 2>&1; do
+  sleep 2
+done
+while ! (echo >/dev/tcp/postgres/5432) >/dev/null 2>&1; do
+  sleep 2
+done
+echo "Redis e Postgres disponíveis."
+exec "$@"

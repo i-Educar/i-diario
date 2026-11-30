@@ -38,6 +38,12 @@ Rails.application.routes.draw do
         resources :teacher_disciplines, only: [:index]
         resources :school_calendars, only: [:index]
         resources :daily_frequencies, only: [:create, :index]
+        resources :app_lancamentos, only: [:create]
+        get 'app_diario', to: 'app_diario#show'
+        post 'app_diario/avaliacoes', to: 'app_diario#avaliacoes'
+        post 'app_diario/notas', to: 'app_diario#notas'
+        post 'app_diario/conteudos', to: 'app_diario#conteudos'
+        post 'app_diario/pareceres', to: 'app_diario#pareceres'
         resources :daily_frequency_students, only: [:update] do
           collection do
             post :update_or_create
